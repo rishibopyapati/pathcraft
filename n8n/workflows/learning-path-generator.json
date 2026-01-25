@@ -1,0 +1,42 @@
+{
+  "name": "learning-path-generator-workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "functionCode": "// Process the incoming request\nconst { topic, days, startDate } = $json;\n\nreturn {\n  topic,\n  days,\n  startDate,\n  timestamp: new Date().toISOString()\n};"
+      },
+      "name": "Code Node",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {},
+      "name": "Return Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [650, 300]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [[{ "node": "Code Node", "branch": 0, "type": "main" }]]
+    },
+    "Code Node": {
+      "main": [[{ "node": "Return Response", "branch": 0, "type": "main" }]]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "id": "1",
+  "meta": {
+    "instanceId": "9c088e3c07e6c0e20a2cad50d6a1bdc6f0d9c0e5c7h3b0b8c9d0e1f2g3h4i5j"
+  }
+}
